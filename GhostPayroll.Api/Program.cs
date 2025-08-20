@@ -75,6 +75,8 @@ builder.Services.AddCors(opt =>
 
 // --- Controllers ---
 builder.Services.AddControllers();
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
 
 // --- SignalR ---
 builder.Services.AddSignalR();
@@ -92,7 +94,7 @@ builder.Services.AddScoped<AttestationJob>();
 builder.Services.AddScoped<PayrollJob>();
 
 var app = builder.Build();
-
+app.MapOpenApi();
 app.UseSerilogRequestLogging();
 
 app.UseHttpsRedirection();
